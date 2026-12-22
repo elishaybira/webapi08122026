@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/category"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "pid": 1,
+      "pname": "Laptop",
+      "price": 3500,
+      "pdesc": "15 inch, 16GB RAM",
+      "cid": 1
+    }
+order: 3000
