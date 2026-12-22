@@ -15,10 +15,13 @@ app.use(express.json());
 app.use(express.urlencoded());
 
 app.use((req, res, next) => {
-    let arr = ["127.0.0.1", "::1" , "0.0.0.0", "172.20.10.2"];
-    for (let i = 0; i < arr.length; i++)
-        if (req.ip === arr[i]) 
-            return next();
+    const allowedIPs = ["127.0.0.1", "::1", "0.0.0.0", "172.20.10.2"];
+    // מסיר את הקידומת ::ffff: אם היא קיימת
+    const clientIp = (req.ip || "").replace(/^::ffff:/, "");
+
+    if (allowedIPs.includes(clientIp)) {
+        return next();
+    }
     return res.status(403).json({ message: "you are not authorized" });
 });
 app.use('/product', productRouter);

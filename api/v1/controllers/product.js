@@ -1,3 +1,4 @@
+const { default: mongoose } = require('mongoose');
 const productModel = require('../models/product');
 module.exports = {
     getAll: (req, res) => {
@@ -9,7 +10,7 @@ module.exports = {
     },
 
     getByID: (req, res) => {
-        const id = req.params.id;
+        const id=req.params.id;
         productModel.findOne({ pid: id })
             .then((data) => {
                 if (!data) return res.status(404).json({ message: "product not found" });
@@ -19,6 +20,7 @@ module.exports = {
     },
 
     Add: (req, res) => {
+        req.body._id =new mongoose.Types.ObjectId
         productModel.create(req.body)
             .then((data) => res.status(201).json(data))
             .catch((err) => res.status(500).json({ message: err.message }));
