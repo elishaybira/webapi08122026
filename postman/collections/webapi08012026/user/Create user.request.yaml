@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/user/login"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: bearer {{json_web_token_064l}}
+body:
+  type: json
+  content: |-
+    {
+      "pid": 1,
+      "pname": "Laptop",
+      "price": 3500,
+      "pdesc": "15 inch, 16GB RAM",
+      "cid": 1
+    }
+order: 6000

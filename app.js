@@ -1,4 +1,5 @@
 const express=require('express');
+const auth=require('./api/v1/middlewares/auth');
 const app=express();
 const productRouter=require('./api/v1/routes/product'); 
 const userRouter=require('./api/v1/routes/user'); 
@@ -16,7 +17,6 @@ app.use(express.urlencoded());
 
 app.use((req, res, next) => {
     const allowedIPs = ["127.0.0.1", "::1", "0.0.0.0", "172.20.10.2"];
-    // מסיר את הקידומת ::ffff: אם היא קיימת
     const clientIp = (req.ip || "").replace(/^::ffff:/, "");
 
     if (allowedIPs.includes(clientIp)) {
@@ -24,6 +24,7 @@ app.use((req, res, next) => {
     }
     return res.status(403).json({ message: "you are not authorized" });
 });
+app.use(auth); //הוספת המידלוור של אימות המשתמש לכל הבקשות שמגיעות לשרת
 app.use('/product', productRouter);
 app.use('/user', userRouter);
 app.use('/order', orderRouter);

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/user"
+url: "{{baseUrl}}/user/login"
 method: POST
 headers:
   Content-Type: application/json
@@ -13,4 +13,4 @@ body:
       "pdesc": "15 inch, 16GB RAM",
       "cid": 1
     }
-order: 3000
+order: 5406

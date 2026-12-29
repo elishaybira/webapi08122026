@@ -1,4 +1,6 @@
 $kind: http-request
 url: "{{baseUrl}}/product"
 method: GET
+headers:
+  Authorization: bearer {{json_web_token_064l}}
 order: 1011

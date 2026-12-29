@@ -1,4 +1,4 @@
 $kind: http-request
 url: "{{baseUrl}}/user/"
 method: GET
-order: 2715
+order: 4000

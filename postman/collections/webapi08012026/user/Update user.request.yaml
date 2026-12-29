@@ -1,6 +1,6 @@
 $kind: http-request
-url: "{{baseUrl}}/order"
-method: POST
+url: "{{baseUrl}}/user/"
+method: PUT
 headers:
   Content-Type: application/json
 body:
@@ -9,7 +9,7 @@ body:
     {
       "pid": 1,
       "pname": "Laptop",
-      "price": 3500,
+      "price": 3200,
       "pdesc": "15 inch, 16GB RAM",
       "cid": 1
     }
